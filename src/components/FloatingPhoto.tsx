@@ -12,7 +12,7 @@ export const FloatingPhoto: React.FC<FloatingPhotoProps> = ({ isTriggered }) => 
   const groupRef = useRef<THREE.Group | null>(null);
   
   // Load the texture. We assume it's in the public folder as foto_kita.png
-  const texture = useTexture('/foto_kita.png');
+  const texture = useTexture(`${import.meta.env.BASE_URL}foto_kita.png`);
   texture.colorSpace = THREE.SRGBColorSpace;
 
   // Portrait aspect ratio (approximate, e.g., 3:4)

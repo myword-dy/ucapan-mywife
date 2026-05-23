@@ -15,7 +15,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ playTriggered = false 
     audio.volume = 0.4; // Soft background volume
 
     // Try loading custom music from public/music.mp3
-    audio.src = '/music.mp3';
+    audio.src = `${import.meta.env.BASE_URL}music.mp3`;
 
     // Fallback if local file does not exist or fails to load
     const handleError = () => {
