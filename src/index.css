@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #030008;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+  }
+  
+  ::selection {
+    background-color: rgba(244, 114, 182, 0.3);
+    color: #fecdd3;
+  }
+}
+
+/* Glassmorphism custom styles */
+.glass-panel {
+  background: rgba(13, 6, 22, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 114, 182, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+              0 0 40px -10px rgba(168, 85, 247, 0.15);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(13, 6, 22, 0.6);
+  border-color: rgba(244, 114, 182, 0.3);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6),
+              0 0 50px -5px rgba(244, 114, 182, 0.25);
+}
+
+/* Glowing text gradients */
+.text-glow-rose {
+  text-shadow: 0 0 10px rgba(244, 114, 182, 0.4),
+               0 0 20px rgba(244, 114, 182, 0.2);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(234, 179, 8, 0.4),
+               0 0 20px rgba(234, 179, 8, 0.2);
+}
+
+.text-gradient-rose-gold {
+  background: linear-gradient(135deg, #ffb3c6 10%, #c8b6ff 50%, #f6be1a 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030008;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 114, 182, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 114, 182, 0.4);
+}
+
+/* Canvas styling */
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+/* Custom animation for pulsating glow */
+@keyframes throb {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(244, 114, 182, 0.6));
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.animate-throb {
+  animation: throb 2s ease-in-out infinite;
+}
+
+/* Hide default cursor on interactive areas if we want custom cursor, but normal cursor with custom interaction is best */
+.interactive-canvas {
+  cursor: pointer;
+}
