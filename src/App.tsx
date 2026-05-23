@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { BackgroundParticles } from './components/BackgroundParticles';
 import { GiftBox } from './components/GiftBox';
@@ -90,40 +90,42 @@ function App() {
           shadows
           gl={{ antialias: true, alpha: true }}
         >
-          {/* Ambient Lighting */}
-          <ambientLight intensity={0.4} />
+          <Suspense fallback={null}>
+            {/* Ambient Lighting */}
+            <ambientLight intensity={0.4} />
 
-          {/* Deep Cinematic Atmosphere Lighting */}
-          <directionalLight
-            position={[5, 8, 5]}
-            intensity={1.5}
-            castShadow
-            shadow-mapSize={[1024, 1024]}
-          />
-          
-          <pointLight
-            position={[-5, 5, -2]}
-            intensity={0.6}
-            color="#b388ff"
-          />
+            {/* Deep Cinematic Atmosphere Lighting */}
+            <directionalLight
+              position={[5, 8, 5]}
+              intensity={1.5}
+              castShadow
+              shadow-mapSize={[1024, 1024]}
+            />
+            
+            <pointLight
+              position={[-5, 5, -2]}
+              intensity={0.6}
+              color="#b388ff"
+            />
 
-          <pointLight
-            position={[5, -5, 2]}
-            intensity={0.4}
-            color="#ff80ab"
-          />
+            <pointLight
+              position={[5, -5, 2]}
+              intensity={0.4}
+              color="#ff80ab"
+            />
 
-          {/* Interactive Background Particles and 3D Crystal Hearts */}
-          <BackgroundParticles />
+            {/* Interactive Background Particles and 3D Crystal Hearts */}
+            <BackgroundParticles />
 
-          {/* Centerpiece 3D Gift Box */}
-          <GiftBox onOpen={handleOpenGift} isOpened={isOpened} />
+            {/* Centerpiece 3D Gift Box */}
+            <GiftBox onOpen={handleOpenGift} isOpened={isOpened} />
 
-          {/* Magical Burst Particles when Box opens */}
-          <ParticleExplosion isTriggered={isOpened} />
+            {/* Magical Burst Particles when Box opens */}
+            <ParticleExplosion isTriggered={isOpened} />
 
-          {/* Smooth 3D Photo that pops up from the box */}
-          <FloatingPhoto isTriggered={isOpened} />
+            {/* Smooth 3D Photo that pops up from the box */}
+            <FloatingPhoto isTriggered={isOpened} />
+          </Suspense>
         </Canvas>
       </div>
 
